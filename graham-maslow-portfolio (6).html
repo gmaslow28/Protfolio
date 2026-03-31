@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graham Maslow | Personal Brand Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Teko:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --accent: #c8102e;
+    --accent2: #1a73c8;
+    --mid: #1e1e1e;
+    --muted: #888;
+    --border: rgba(245,242,238,0.1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; background: rgba(10,10,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.12em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 3rem 5rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 80% 30%, rgba(200,16,46,0.12) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 20% 70%, rgba(26,115,200,0.08) 0%, transparent 60%), linear-gradient(180deg, #0a0a0a 0%, #111 100%); }
+  .hero-texture { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-number { position: absolute; right: -1rem; top: 50%; transform: translateY(-60%); font-family: 'Bebas Neue', sans-serif; font-size: 28vw; color: rgba(255,255,255,0.025); line-height: 1; user-select: none; pointer-events: none; }
+  .hero-tag { position: relative; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; animation: heroIn 0.7s 0.2s ease both; }
+  .hero-tag::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--accent); }
+  .hero-name { position: relative; font-family: 'Bebas Neue', sans-serif; font-size: clamp(4.5rem, 10vw, 9rem); line-height: 0.92; letter-spacing: 0.04em; margin-bottom: 1.8rem; animation: heroIn 0.7s 0.35s ease both; }
+  .hero-name .line2 { display: block; color: transparent; -webkit-text-stroke: 1.5px rgba(245,242,238,0.35); }
+  .hero-desc { position: relative; max-width: 520px; font-size: 1rem; line-height: 1.75; color: rgba(245,242,238,0.65); margin-bottom: 2.5rem; animation: heroIn 0.7s 0.5s ease both; }
+  .hero-cta { position: relative; display: flex; gap: 1.2rem; align-items: center; animation: heroIn 0.7s 0.65s ease both; }
+  .btn-primary { background: var(--accent); color: var(--white); border: none; padding: 0.85rem 2.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: #a50d26; transform: translateY(-1px); }
+  .btn-ghost { color: var(--white); border: 1px solid rgba(245,242,238,0.25); padding: 0.85rem 2.2rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: var(--white); }
+  .hero-scroll { position: absolute; right: 3rem; bottom: 4rem; writing-mode: vertical-rl; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 0.8rem; animation: heroIn 0.7s 0.9s ease both; }
+  .hero-scroll::after { content: ''; width: 1px; height: 3rem; background: var(--muted); }
+
+  section { padding: 6rem 3rem; }
+  .section-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.7rem; }
+  .section-label::before { content: ''; display: inline-block; width: 1.5rem; height: 1px; background: var(--accent); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 4.5rem); letter-spacing: 0.05em; line-height: 1; margin-bottom: 3rem; }
+
+  .about { background: var(--mid); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; max-width: 1100px; }
+  .about-bio { font-size: 1.05rem; line-height: 1.85; color: rgba(245,242,238,0.8); }
+  .about-bio p + p { margin-top: 1.2rem; }
+  .about-mission { margin-top: 2rem; border-left: 2px solid var(--accent); padding-left: 1.5rem; font-size: 1rem; line-height: 1.7; color: var(--white); font-style: italic; }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 2.5rem; }
+  .value-chip { border: 1px solid var(--border); padding: 0.6rem 1rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,242,238,0.6); transition: border-color 0.2s, color 0.2s; }
+  .value-chip:hover { border-color: var(--accent); color: var(--white); }
+  .brand-words { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .brand-word { font-family: 'Teko', sans-serif; font-size: 2.2rem; font-weight: 600; letter-spacing: 0.05em; color: transparent; -webkit-text-stroke: 1px rgba(245,242,238,0.4); transition: color 0.2s, -webkit-text-stroke 0.2s; }
+  .brand-word:hover { color: var(--accent); -webkit-text-stroke: 1px var(--accent); }
+
+  .industries { background: var(--black); }
+  .industry-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; max-width: 1100px; }
+  .industry-card { background: #111; padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: background 0.3s; }
+  .industry-card:hover { background: #161616; }
+  .industry-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .industry-card:hover::before { transform: scaleX(1); }
+  .industry-num { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(255,255,255,0.06); line-height: 1; margin-bottom: 1rem; }
+  .industry-card h3 { font-family: 'Teko', sans-serif; font-size: 1.6rem; font-weight: 600; letter-spacing: 0.06em; color: var(--white); margin-bottom: 0.8rem; }
+  .industry-card p { font-size: 0.88rem; line-height: 1.7; color: var(--muted); }
+
+  .companies { background: var(--mid); }
+  .company-list { display: flex; flex-direction: column; max-width: 1000px; }
+  .company-row { display: grid; grid-template-columns: 3fr 5fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); align-items: start; transition: padding-left 0.3s; }
+  .company-row:hover { padding-left: 0.8rem; }
+  .company-name { font-family: 'Teko', sans-serif; font-size: 2rem; font-weight: 600; letter-spacing: 0.04em; color: var(--white); line-height: 1.1; }
+  .company-tag { display: inline-block; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 0.2rem 0.6rem; margin-top: 0.4rem; }
+  .company-desc { font-size: 0.9rem; line-height: 1.75; color: rgba(245,242,238,0.65); }
+  .company-skills { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .skill-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,238,0.4); border: 1px solid rgba(245,242,238,0.12); padding: 0.2rem 0.6rem; }
+
+  .work { background: var(--black); }
+  .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px; max-width: 1100px; }
+  .work-card { background: #111; padding: 2.5rem 2rem; border-bottom: 2px solid transparent; transition: border-color 0.3s, background 0.3s; }
+  .work-card:hover { background: #151515; border-color: var(--accent2); }
+  .work-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .work-card h3 { font-family: 'Teko', sans-serif; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.05em; margin-bottom: 0.6rem; color: var(--white); }
+  .work-type { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+  .work-card p { font-size: 0.88rem; line-height: 1.7; color: var(--muted); margin-bottom: 1rem; }
+  .work-process { font-size: 0.78rem; line-height: 1.65; color: rgba(245,242,238,0.45); border-top: 1px solid var(--border); padding-top: 1rem; }
+  .work-process strong { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,238,0.35); display: block; margin-bottom: 0.3rem; }
+
+  .goals { background: var(--mid); }
+  .goals-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; max-width: 1100px; }
+  .goal-block { padding: 2rem; border: 1px solid var(--border); position: relative; }
+  .goal-block::before { content: ''; position: absolute; top: -1px; left: 0; width: 3rem; height: 2px; background: var(--accent); }
+  .goal-period { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+  .goal-block ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .goal-block li { font-size: 0.9rem; line-height: 1.6; color: rgba(245,242,238,0.7); display: flex; align-items: flex-start; gap: 0.6rem; }
+  .goal-block li::before { content: '\2192'; color: var(--accent); flex-shrink: 0; font-size: 0.8rem; margin-top: 0.1rem; }
+
+  .contact { background: var(--black); text-align: center; padding: 8rem 3rem; position: relative; overflow: hidden; }
+  .contact-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,16,46,0.07) 0%, transparent 70%); pointer-events: none; }
+  .contact .section-label { justify-content: center; }
+  .contact .section-label::before { display: none; }
+  .contact-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3rem, 8vw, 7rem); letter-spacing: 0.05em; line-height: 1; margin-bottom: 1rem; position: relative; }
+  .contact-sub { font-size: 1rem; color: var(--muted); margin-bottom: 3rem; position: relative; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; position: relative; margin-bottom: 3rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.8rem; border: 1px solid var(--border); color: var(--white); text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; transition: border-color 0.2s, background 0.2s; }
+  .contact-link:hover { border-color: var(--accent); background: rgba(200,16,46,0.06); }
+  .contact-link svg { width: 14px; height: 14px; fill: currentColor; }
+  .contact-email { position: relative; font-family: 'Teko', sans-serif; font-size: 2.5rem; font-weight: 400; letter-spacing: 0.05em; color: rgba(245,242,238,0.3); text-decoration: none; transition: color 0.2s; display: block; }
+  .contact-email:hover { color: var(--white); }
+
+  footer { background: var(--black); border-top: 1px solid var(--border); padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: none; }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; } .hero { padding: 0 1.5rem 4rem; }
+    .about-grid, .industry-cards, .work-grid, .goals-grid { grid-template-columns: 1fr; }
+    .company-row { grid-template-columns: 1fr; gap: 0.8rem; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">GM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#companies">Companies</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-number">GM</div>
+  <div class="hero-tag">Business Administration &middot; Red River College</div>
+  <h1 class="hero-name">Graham<br><span class="line2">Maslow</span></h1>
+  <p class="hero-desc">Motivated, outgoing, and sports-obsessed. I'm a Business Administration student at Red River College with a passion for sports marketing, fan engagement, and live events. I'm building a career where the work feels like the game.</p>
+  <div class="hero-cta">
+    <a href="#about" class="btn-primary">Learn More</a>
+    <a href="#contact" class="btn-ghost">Get In Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Who I Am</h2>
+      <div class="about-bio">
+        <p>I'm Graham Maslow, a Business Administration student at Red River College in Winnipeg, Manitoba. Sports have been a constant throughout my life — whether I'm playing hockey, watching, analyzing stats, or managing fantasy teams. That passion isn't just a hobby; it's the lens through which I see my career.</p>
+        <p>I'm naturally outgoing and social, and I thrive in team environments that are fast-paced, energetic, and hands-on. I'm not built for a quiet 9-to-5 office — I want a career where I can show up, bring energy, and make a real impact.</p>
+        <p>My interest in sports goes deep: I follow the stats, the analytics, the fantasy side of it — aspects most fans overlook. That gives me a unique edge when it comes to fan engagement and sports marketing.</p>
+        <div class="about-mission">"My purpose is to find a career that connects my passion for sports with my outgoing personality — where I can interact with people, be part of a team, and actually love what I do."</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">My Values</div>
+      <div class="values-grid">
+        <div class="value-chip">Loyalty</div>
+        <div class="value-chip">Teamwork</div>
+        <div class="value-chip">Respect</div>
+        <div class="value-chip">Enjoyment</div>
+        <div class="value-chip">Balance</div>
+        <div class="value-chip">Reliability</div>
+        <div class="value-chip">Honesty</div>
+        <div class="value-chip">Connection</div>
+        <div class="value-chip">Authenticity</div>
+        <div class="value-chip">Growth</div>
+      </div>
+      <div class="section-label" style="margin-top:2.5rem;">My Brand</div>
+      <div class="brand-words">
+        <span class="brand-word">Motivated</span>
+        <span class="brand-word">Chill</span>
+        <span class="brand-word">Outgoing</span>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);line-height:1.7;margin-top:1.2rem;">These three words aren't just self-assigned — my friends and family use them too. That alignment between how I see myself and how others see me is something I take pride in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="industries" id="industries">
+  <div class="section-label">My Focus</div>
+  <h2 class="section-title">Target Industries</h2>
+  <div class="industry-cards">
+    <div class="industry-card fade-up">
+      <div class="industry-num">01</div>
+      <h3>Sports Marketing</h3>
+      <p>Promoting teams, athletes, and brands to fans through social media, sponsorships, and campaign strategy. The perfect intersection of business and sport — my two biggest interests.</p>
+    </div>
+    <div class="industry-card fade-up">
+      <div class="industry-num">02</div>
+      <h3>Sports Event Management</h3>
+      <p>Organizing and executing live sporting events — games, tournaments, and fan experiences. Hands-on, team-driven work that keeps me active and engaged in the energy of live sport.</p>
+    </div>
+    <div class="industry-card fade-up">
+      <div class="industry-num">03</div>
+      <h3>Sports Media &amp; Content</h3>
+      <p>Creating content — social posts, highlight videos, podcasts, and analysis. I already live this: stats, fantasy sports, game breakdowns. It's how I stay connected to the game every day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="companies" id="companies">
+  <div class="section-label">Where I Want To Be</div>
+  <h2 class="section-title">Target Organizations</h2>
+  <div class="company-list">
+    <div class="company-row fade-up">
+      <div>
+        <div class="company-name">Winnipeg Jets / True North</div>
+        <span class="company-tag">NHL &middot; Sports Organization</span>
+      </div>
+      <div>
+        <p class="company-desc">One of Winnipeg's most iconic organizations, the Jets represent the pinnacle of sports culture in the city. Working for True North would mean being part of a fast-paced, fan-first environment at Canada Life Centre — building connections with the community while growing the game of hockey.</p>
+        <div class="company-skills">
+          <span class="skill-tag">Communication</span><span class="skill-tag">Fan Engagement</span><span class="skill-tag">Marketing</span><span class="skill-tag">Event Coordination</span><span class="skill-tag">Teamwork</span>
+        </div>
+      </div>
+    </div>
+    <div class="company-row fade-up">
+      <div>
+        <div class="company-name">Sport Manitoba</div>
+        <span class="company-tag">Amateur Sport &middot; Community</span>
+      </div>
+      <div>
+        <p class="company-desc">Sport Manitoba supports athletes, coaches, and organizations across the province. A role here would let me contribute to growing sport at all levels — meaningful, community-driven work that connects business skills with a genuine love for athletics.</p>
+        <div class="company-skills">
+          <span class="skill-tag">Leadership</span><span class="skill-tag">Event Management</span><span class="skill-tag">Community Engagement</span><span class="skill-tag">Sports Development</span><span class="skill-tag">Organization</span>
+        </div>
+      </div>
+    </div>
+    <div class="company-row fade-up">
+      <div>
+        <div class="company-name">Winnipeg Goldeyes</div>
+        <span class="company-tag">Pro Baseball &middot; Fan Experience</span>
+      </div>
+      <div>
+        <p class="company-desc">The Goldeyes bring professional baseball to Winnipeg with a strong focus on community and entertainment. Their event-driven culture — themed nights, promotions, fan experiences — is exactly the kind of environment I want to grow in as a sports marketing professional.</p>
+        <div class="company-skills">
+          <span class="skill-tag">Promotions</span><span class="skill-tag">Customer Service</span><span class="skill-tag">Event Operations</span><span class="skill-tag">Marketing</span><span class="skill-tag">Teamwork</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Samples of Work</h2>
+  <div class="work-grid">
+    <div class="work-card fade-up">
+      <div class="work-icon">&#128202;</div>
+      <div class="work-type">Personal Brand &middot; Strategy</div>
+      <h3>Personal Brand Portfolio</h3>
+      <p>A multi-part personal branding project identifying target audience, vision, values, SWOT analysis, and industry research — culminating in this portfolio website.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>Started with self-reflection: determining my values, passions, and what kind of work environment I thrive in. Then moved outward — researching target industries and companies to match my brand attributes with real-world opportunities. Grounded every decision in authenticity.</div>
+    </div>
+    <div class="work-card fade-up">
+      <div class="work-icon">&#127944;</div>
+      <div class="work-type">Industry Research &middot; Marketing</div>
+      <h3>Sports Industry Analysis</h3>
+      <p>In-depth research into three Winnipeg sports organizations — the Jets, Sport Manitoba, and the Goldeyes — identifying key roles, required skills, and cultural fit.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>Reviewed job postings, employee feedback, and organizational missions to build a realistic picture of what these companies look for. Mapped their needs against my own strengths to identify where I'd add the most value.</div>
+    </div>
+    <div class="work-card fade-up">
+      <div class="work-icon">&#128200;</div>
+      <div class="work-type">Analytics &middot; Fantasy Sports</div>
+      <h3>Sports Analytics &amp; Fantasy</h3>
+      <p>Years of deep engagement with sports stats, fantasy sports platforms, and game analysis — building a data-informed understanding of sport that most fans never develop.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>Fantasy sports demands the same skills as real marketing analytics: reading data, spotting trends, making predictions, and adapting strategy in real time — directly transferable to sports marketing roles.</div>
+    </div>
+    <div class="work-card fade-up">
+      <div class="work-icon">&#129309;</div>
+      <div class="work-type">Teamwork &middot; Communication</div>
+      <h3>Team Collaboration &amp; Leadership</h3>
+      <p>Demonstrated through group projects in Business Administration, hockey with the River East Royal Knights, and real-world work experience — consistently described as reliable and easy to work with.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>I approach teamwork the same way I approach sport: show up, do your part, and make the people around you better. My peers and family consistently describe me the same way I describe myself — which confirms I show up as advertised.</div>
+    </div>
+    <div class="work-card fade-up">
+      <div class="work-icon">&#127919;</div>
+      <div class="work-type">Strategy &middot; Career Planning</div>
+      <h3>Career Roadmap Development</h3>
+      <p>A structured short, mid, and long-term career plan mapping my path from completing Business Administration to landing a role in a sports organization.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>Broke the journey into three phases: build the foundation, enter the industry, and grow long-term. Each phase feeds into the next with clear, actionable steps focused on experience, connections, and professional growth.</div>
+    </div>
+    <div class="work-card fade-up">
+      <div class="work-icon">&#127758;</div>
+      <div class="work-type">Digital Marketing &middot; Branding</div>
+      <h3>Personal Brand Website</h3>
+      <p>This website itself — designed as a culminating demonstration of personal branding, content strategy, visual identity, and professional positioning.</p>
+      <div class="work-process"><strong>Thought Process &amp; Methodology</strong>Chose a bold, sports-inspired aesthetic to reflect my personality and target industry. Structured content to tell a story — who I am, what I value, where I'm going — rather than just listing credentials.</div>
+    </div>
+  </div>
+</section>
+
+<section class="goals" id="goals">
+  <div class="section-label">The Roadmap</div>
+  <h2 class="section-title">My Goals</h2>
+  <div class="goals-grid">
+    <div class="goal-block fade-up">
+      <div class="goal-period">Short Term</div>
+      <ul>
+        <li>Complete my Business Administration program at Red River College</li>
+        <li>Continue exploring career paths in sports and events</li>
+        <li>Gain experience through jobs, volunteer work, and live events</li>
+      </ul>
+    </div>
+    <div class="goal-block fade-up">
+      <div class="goal-period">Mid Term</div>
+      <ul>
+        <li>Secure a full-time position in a sports or business-related role</li>
+        <li>Build strong connections within Winnipeg's sports industry</li>
+        <li>Gain hands-on experience in marketing or event management</li>
+      </ul>
+    </div>
+    <div class="goal-block fade-up">
+      <div class="goal-period">Long Term</div>
+      <ul>
+        <li>Work in a sports organization or marketing role I genuinely love</li>
+        <li>Grow and build professionally within the sports industry</li>
+        <li>Maintain a strong work-life balance and start a family</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-label">Let's Connect</div>
+  <h2 class="contact-title">Get In Touch</h2>
+  <p class="contact-sub">Open to opportunities, connections, and conversations in the sports and events world.</p>
+  <div class="contact-links">
+    <a href="mailto:grahammaslow28@gmail.com" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Email Me
+    </a>
+    <a href="https://www.linkedin.com/in/graham-maslow-b178a6325/" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+      LinkedIn
+    </a>
+    <a href="https://www.instagram.com/grahammaslow28/" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+    <a href="graham-maslow-resume.html" target="_blank" class="contact-link">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      Resume
+    </a>
+  </div>
+  <a href="mailto:grahammaslow28@gmail.com" class="contact-email">grahammaslow28@gmail.com</a>
+</section>
+
+<footer>
+  <p>&copy; 2026 Graham Maslow. All rights reserved.</p>
+  <p>Business Administration &middot; Red River College &middot; Winnipeg, MB</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 0.12 + 's';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
